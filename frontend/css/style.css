@@ -1,0 +1,57 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#eeefea;color:#202e2c;font:15px/1.5 system-ui;min-height:100dvh;display:grid;place-items:center}
+#landing,main{display:grid;background:white;box-shadow:0 16px 55px #142c2510;border-radius:26px;overflow:hidden;width:min(960px,94vw);grid-template-columns:46% 54%}
+.poster{background:radial-gradient(#ffffff18 1px,transparent 1px) 0 0/19px 19px,#173f38;color:white;padding:36px}
+strong{font-size:22px;letter-spacing:-1px}
+i{font-style:normal;color:#c6ff98;font-size:30px;vertical-align:middle}
+svg{width:100%;display:block;margin:22px auto}
+h1{margin:0;font-size:clamp(38px,4vw,52px);line-height:1.04;letter-spacing:-2px;font-weight:550}
+h2{margin:0;font-size:25px;letter-spacing:-.9px}
+p,small{color:#64716e}
+p{margin:6px 0 24px}
+small{display:block;font-size:13px}
+#login{align-self:center;padding:12%}
+label{font-weight:600;font-size:14px;display:block;margin:18px 0}
+input,textarea,button{font:inherit;border-radius:11px;border:1px solid #d6dfdc;padding:12px 14px;color:inherit}
+input,textarea{display:block;margin-top:7px;width:100%;font-size:16px;font-weight:400}
+button{background:#20594c;color:white;cursor:pointer;font-size:14px;font-weight:600;border:0}
+button:hover{filter:brightness(1.14)}
+.plain{background:transparent;color:#235e50}
+#login button,#start{width:100%}
+#login small{border-top:1px solid #e8edea;padding-top:16px;margin-top:12px}
+main{grid-template-columns:310px minmax(0,1fr);width:min(1180px,96vw);height:min(860px,94dvh)}
+aside{display:flex;flex-direction:column;min-height:0;padding:20px 16px;background:#fafbf9;border-right:1px solid #e3e9e5}
+aside i,#empty i{color:#277962}
+aside .row{margin:24px 0 14px}
+.row,header,#composer,.contact,.person{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#rooms,#timeline,#people{overflow:auto;flex:1}
+.contact{width:100%;color:inherit;background:transparent;justify-content:start;text-align:left;margin:2px 0;padding:12px}
+.contact.current{background:#daeee5}
+.avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#ded7ff;color:#3e3876;flex-shrink:0}
+.contact div{min-width:0;flex:1}
+.contact small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400}
+.profile{border-top:1px solid #e0e5df;padding-top:15px;margin-bottom:0!important}
+#conversation{min-height:0;display:grid;grid-template-rows:100%;grid-template-columns:100%}
+#empty{margin:auto;text-align:center;padding:30px}
+#empty i{font-size:68px}
+#thread{display:flex;flex-direction:column;min-width:0}
+header{padding:18px 24px;border-bottom:1px solid #edf0ec;justify-content:start;overflow-wrap:anywhere}
+#back{display:none}
+#timeline{padding:20px}
+#messages{display:flex;flex-direction:column;gap:12px}
+article{background:#eff2f1;max-width:80%;width:fit-content;border-radius:16px 16px 16px 3px;padding:11px 15px;overflow-wrap:anywhere;white-space:pre-wrap}
+article.mine{align-self:end;background:#1e5549;color:white;border-radius:16px 16px 3px}
+article small{font-size:11px;margin-top:4px}
+.mine small{color:#d2ecdf}
+article b{display:block;font-size:12px;color:#544497}
+#composer{margin:0 18px 18px;background:#f4f6f5;padding:8px 12px;border-radius:14px}
+textarea{resize:none;border:0;background:none;margin:0;padding:6px}
+#typing{padding:0 22px;min-height:24px}
+dialog{width:min(420px,92vw);color:inherit;border:0;border-radius:20px;padding:24px}
+dialog::backdrop{background:#17363066}
+#people{max-height:35dvh;margin-bottom:18px}
+.person{justify-content:start;cursor:pointer}
+.person input{width:auto;margin:0;accent-color:#21584a}
+#alert{position:fixed;bottom:20px;background:#812f30;color:white;padding:12px 18px;border-radius:12px;max-width:90vw}
+@media(max-width:740px){#landing,main{grid-template-columns:minmax(0,1fr)}main{height:100dvh;width:100%;border-radius:0}.poster{padding:18px 26px}.poster svg,.poster h1{display:none}#login{padding:28px}main:not(.open) #conversation,main.open aside{display:none}#back{display:block}header{padding:12px}#composer{margin:0 10px 12px}}
