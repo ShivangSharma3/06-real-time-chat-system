@@ -1,0 +1,28 @@
+services:
+  chat:
+    build: .
+    ports: ["127.0.0.1:8005:8005"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://chat:chat@db:5432/chat
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: chat
+      POSTGRES_PASSWORD: chat
+      POSTGRES_DB: chat
+    volumes: ["history:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U chat"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+  redis:
+    image: redis:7-alpine
+volumes:
+  history:
