@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Threadline · Chat</title><link rel="stylesheet" href="css/style.css"><script defer src="js/app.js"></script></head>
+<body>
+<section id="landing">
+<div class="poster"><strong><i>✳</i> Threadline</strong>
+<svg viewBox="0 0 400 300" aria-hidden="true"><g transform="rotate(-9 180 130)"><path fill="#c6ff98" d="M86 40h144q52 0 52 52v35q0 52-52 52H118l-55 39 6-41q-37-9-37-50V92q0-52 54-52"/><path d="M85 96h118M85 125h77" stroke="#214139" stroke-width="13" stroke-linecap="round"/></g><g transform="rotate(8 270 200)"><path fill="#bcaffe" d="M215 125H318q50 0 50 50v23q0 38-30 48l8 37-51-32h-80q-50 0-50-50v-26q0-50 50-50"/><g fill="#372e71"><circle cx="228" cy="188" r="10"/><circle cx="266" cy="188" r="10"/><circle cx="304" cy="188" r="10"/></g></g><path fill="#ffbf69" d="M333 14l8 32 32 8-32 9-8 31-9-31-31-9 31-8z"/></svg>
+<h1>A space to<br>keep in touch.</h1></div>
+<form id="login"><h2>Join the conversation</h2><p>Create a local account to start chatting.</p>
+<label>Username<input id="name" required autocomplete="username" pattern="[A-Za-z0-9_]{2,24}" placeholder="e.g. shivang"></label>
+<label>Password<input id="password" autocomplete="new-password" type="password" minlength="8" maxlength="128" required placeholder="At least 8 characters"></label>
+<button id="enter">Create account</button><button type="button" class="plain" id="mode">Already registered? Sign in</button>
+<small>Testing solo? Open a second tab and create another account to exchange messages.</small></form></section>
+<main hidden id="app"><aside><strong><i>✳</i> Threadline</strong>
+<div class="row"><h2>Chats</h2><button id="new">＋ New chat</button></div>
+<div id="rooms"></div><div class="row profile"><div><b id="me"></b><small id="status"></small></div><button id="logout" class="plain">Sign out</button></div></aside>
+<section id="conversation"><div id="empty"><i>✳</i><h2>Start a conversation</h2><p>Choose New chat to message a person or create a group.</p></div>
+<div id="thread" hidden><header><button id="back" class="plain" aria-label="Back to chats">←</button><div><b id="title"></b><small id="presence"></small></div></header>
+<div id="timeline"><button id="more" class="plain" hidden>Load earlier messages</button><div id="messages"></div></div>
+<small id="typing" aria-live="polite"></small>
+<form id="composer"><textarea rows="2" id="body" required maxlength="2000" placeholder="Write a message…" aria-label="Message"></textarea><button>Send ↑</button></form></div></section></main>
+<dialog id="dialog"><form id="create"><div class="row"><h2>New chat</h2><button type="button" id="close" class="plain">Close</button></div><p>Choose one person for a direct chat or several for a group.</p><div id="people"></div><label id="group" hidden>Group name<input id="groupName" maxlength="48"></label><button id="start">Start chat</button></form></dialog>
+<div role="alert" id="alert" hidden></div></body></html>
